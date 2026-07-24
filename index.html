@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สุไทสรรวค์ยานพาหนะ</title>
+    <style>
+        /* ========== ตั้งค่าพื้นฐาน ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth; /* เลื่อนหน้าจออย่างนุ่มนวล */
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F0E68C;
+            --white: #FFFFFF;
+            --dark: #1A1A1A;
+            --shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+            --shadow-hover: 0 8px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* ========== แถบเมนูด้านบน ========== */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px); /* เอฟเฟกต์กระจกเบาๆ */
+            box-shadow: var(--shadow);
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-box img {
+            height: 45px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ปุ่มแสดงเมนูบนมือถือ */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--gold);
+            cursor: pointer;
+        }
+
+        /* ========== Hero Section ========== */
+        .hero {
+            margin-top: 70px;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzycRc83P59zNmHsRVyzzWtenbQoxIwfH5YA&s');
+            background-size: cover;
+            background-position: center;
+            border-radius: 0 0 24px 24px;
+            color: var(--white);
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background-color: var(--gold);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            background-color: #B8860B;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ========== เกี่ยวกับเรา ========== */
+        .about {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold);
+            border-radius: 2px;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        /* ========== สินค้า ========== */
+        .products {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .filter-box {
+            text-align: center;
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid var(--gold);
+            background-color: transparent;
+            color: var(--gold);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--gold);
+            color: var(--white);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #f5f5f5;
+        }
+
+        .product-body {
+            padding: 20px;
+        }
+
+        .product-category {
+            display: inline-block;
+            background-color: var(--gold-light);
+            color: var(--dark);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .btn-order {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--gold);
+            color: var(--white);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-order:hover {
+            background-color: #B8860B;
+        }
+
+        /* ========== ติดต่อเรา ========== */
+        .contact {
+            background-color: #f9f9f9;
+            padding: 60px 20px;
+            border-radius: 24px;
+            margin-bottom: 40px;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-list {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+
+        .contact-list a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .contact-list a:hover {
+            color: #B8860B;
+            text-decoration: underline;
+        }
+
+        /* ========== Footer ========== */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 25px 20px;
+            border-radius: 24px 24px 0 0;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            color: var(--gold-light);
+        }
+
+        /* ========== ปรับขนาดหน้าจอ ========== */
+        @media (max-width: 768px) {
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(255,255,255,0.98);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 15px;
+                border-radius: 0 0 16px 16px;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                z-index: -1;
+            }
+
+            nav ul.active {
+                transform: translateY(0);
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== แถบเมนู ========== -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-box">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1DCixMA71CmkV3NRLR5GQMtUn83Ycz5LenW7FNWFRAqPBMfgDJP595qcS&s=10" alt="โลโก้ร้าน">
+                <span class="logo-text">สุไทสรรวค์ยานพาหนะ</span>
+            </div>
+            <div class="menu-toggle" id="menuBtn">☰</div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#hero">หน้าแรก</a></li>
+                    <li><a href="#products">สินค้า</a></li>
+                    <li><a href="#about">เกี่ยวกับเรา</a></li>
+                    <li><a href="#contact">ติดต่อ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== Hero Section ========== -->
+    <section class="hero" id="hero">
+        <h1>สุไทสรรวค์ยานพาหนะ</h1>
+        <p>จำหน่ายรถบัส ยันเรือสำราญเฮอะราคาถูก!!!!<br>คุณภาพชั้นดีจากโรงต่อที่จังหวัดชลบุรี</p>
+        <a href="#products" class="btn">ดูสินค้า</a>
+    </section>
+
+    <!-- ========== เกี่ยวกับเรา ========== -->
+    <section class="about" id="about">
+        <h2 class="section-title">เกี่ยวกับเรา</h2>
+        <p>ร้านสุไทสรรวค์ยานพาหนะ จำหน่ายและให้เช่ายานพาหนะครบวงจร ทั้งรถบัส รถทัวร์ และเรือสำราญทุกขนาด ผลิตและซ่อมแซมด้วยมาตรฐานชั้นดีจากโรงงานในจังหวัดชลบุรี เน้นความปลอดภัย คุ้มค่า และราคาที่เป็นธรรมต่อลูกค้าทุกท่าน</p>
+    </section>
+
+    <!-- ========== สินค้า ========== -->
+    <section class="products" id="products">
+        <h2 class="section-title" style="text-align:center; display:block;">สินค้าของเรา</h2>
+        
+        <div class="filter-box">
+            <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+            <button class="filter-btn" data-filter="rent">ประเภทให้เช่า</button>
+            <button class="filter-btn" data-filter="bus">รถทัวร์เมือง</button>
+            <button class="filter-btn" data-filter="boat">ยานพาหนะทางน้ำ</button>
+            <button class="filter-btn" data-filter="boat-big">ยานพาหนะทางน้ำ(ขนาดใหญ่)</button>
+        </div>
+
+        <div class="product-grid">
+            <!-- สินค้า 1 -->
+            <div class="product-card" data-category="rent">
+                <img src="https://f.lnwfile.com/_/f/_raw/zp/7p/q6.jpg" alt="รถบัส2ชั้น" class="product-img">
+                <div class="product-body">
+                    <span class="product-category">ประเภทให้เช่า</span>
+                    <h3 class="product-name">รถบัส2ชั้น</h3>
+                    <p class="product-price">50,000 บาท</p>
+                    <button class="btn-order">สั่งซื้อ/สอบถาม</button>
+                </div>
+            </div>
+
+            <!-- สินค้า 2 -->
+            <div class="product-card" data-category="rent">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpu0bac5Q4DLyDqp55lYeAX3_y9gmzT5ZQVcvj_4cTlw&s=10" alt="SCANIA" class="product-img">
+                <div class="product-body">
+                    <span class="product-category">ประเภทให้เช่า</span>
+                    <h3 class="product-name">SCANIA</h3>
+                    <p class="product-price">90,500 บาท</p>
+                    <button class="btn-order">สั่งซื้อ/สอบถาม</button>
+                </div>
+            </div>
+
+            <!-- สินค้า 3 -->
+            <div class="product-card" data-category="rent">
+                <img src="https://v4i.rweb-images.com/www.allroadtrans.com/images/content/original-1750853368519.jpg" alt="รถทัวร์2ชั้น" class="product-img">
+                <div class="product-body">
+                    <span class="product-category">ประเภทให้เช่า</span>
+                    <h3 class="product-name">รถทัวร์2ชั้น</h3>
+                    <p class="product-price">100,000 บาท</p>
+                    <button class="btn-order">สั่งซื้อ/สอบถาม</button>
+                </div>
+            </div>
+
+            <!-- สินค้า 4 -->
+            <div class="product-card" data-category="bus">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgPxuY2YgFX03SpiJUjnJNHgPCF0E4BxseoWMX_B77nA&s=10" alt="Thai Bus Food Tour" class="product-img">
+                <div class="product-body">
+                    <span class="product-category">รถทัวร์เมือง</span>
+                    <h3 class="product-name">Thai Bus Food Tour</h3>
+                    <p class="product-price">140,000 บาท</p>
+                    <button class="btn-order">สั่งซื้อ/สอบถาม</button>
+                </div>
+            </div>
+
+            <!-- สินค้า 5 -->
+            <div class="product-card" data-category="bus">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQm_lv73TVFOjs_GGXQcB_2w8Ew0aMMC-R1zEDNLucoaQ&s=10" alt="รถบัสฮอปออนฮอปออฟ" class="product-img">
+                <div class="product-body">
+                    <span class="product-category">รถทัวร์เมือง</span>
+                    <h3 class="product-name">รถบัสฮอปออนฮอปออฟ</h3>
+                    <p class="product-price">150,000 บาท</p>
+                    <button class="btn-order">สั่งซื้อ/สอบถาม</button>
+                </div>
+            </div>
+
+            <!-- สินค้า 6 -->
+            <div class="product-card" data-category="boat">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5ss-fmNssxxKEdxzpOT2Hc0dkzXEv4IP-kgGwHcQrKVt6zYlnb9XDAMhT&s=10" alt="บางกอกเจ้าพระยาครูซ" class="product-img">
+                <div class="product-body">
+                    <span class="product-category">ยานพาหนะทางน้ำ</span>
+                    <h3 class="product-name">บางกอกเจ้าพระยาครูซ</h3>
+                    <p class="product-price">190,000 บาท</p>
+                    <button class="btn-order">สั่งซื้อ/สอบถาม</button>
+                </div>
+            </div>
+
+            <!-- สินค้า 7 -->
+            <div class="product-card" data-category="boat-big">
+                <img src="https://s.isanook.com/mv/0/ud/6/32145/ti1.jpg" alt="RMSไททานิค" class="product-img">
+                <div class="product-body">
+                    <span class="product-category">ยานพาหนะทางน้ำ(ขนาดใหญ่)</span>
+                    <h3 class="product-name">RMS ไททานิค</h3>
+                    <p class="product-price">140,000,000 บาท</p>
+                    <button class="btn-order">สั่งซื้อ/สอบถาม</button>
+                </div>
+            </div>
+
+            <!-- สินค้า 8 -->
+            <div class="product-card" data-category="boat-big">
+                <img src="https://cdn.webshopapp.com/shops/298042/files/471706523/hobbyboss-hmhs-britannic-hospital-ship-1700.jpg" alt="HMHS Britaninc" class="product-img">
+                <div class="product-body">
+                    <span class="product-category">ยานพาหนะทางน้ำ(ขนาดใหญ่)</span>
+                    <h3 class="product-name">HMHS Britannic</h3>
+                    <p class="product-price">150,000,000 บาท</p>
+                    <button class="btn-order">สั่งซื้อ/สอบถาม</button>
+                </div>
+            </div>
+
+            <!-- สินค้า 9 -->
+            <div class="product-card" data-category="boat-big">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3ekA-gAwBxRNdhcjQxlN2I70zAMHKbAlk2W4vuWg5qw&s=10" alt="Disney Cruise Line" class="product-img">
+                <div class="product-body">
+                    <span class="product-category">ยานพาหนะทางน้ำ(ขนาดใหญ่)</span>
+                    <h3 class="product-name">Disney Cruise Line</h3>
+                    <p class="product-price">180,000,000 บาท</p>
+                    <button class="btn-order">สั่งซื้อ/สอบถาม</button>
+                </div>
+            </div>
+
+            <!-- สินค้า 10 -->
+            <div class="product-card" data-category="boat-big">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuC7CqoDDbFjPNG60vqkfh9ZTGqEzASBedU1lvN_ST4w&s=10" alt="i con of the seas" class="product-img">
+                <div class="product-body">
+                    <span class="product-category">ยานพาหนะทางน้ำ(ขนาดใหญ่)</span>
+                    <h3 class="product-name">Icon of the Seas</h3>
+                    <p class="product-price">200,000,000 บาท</p>
+                    <button class="btn-order">สั่งซื้อ/สอบถาม</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ติดต่อเรา ========== -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <h2 class="section-title">ติดต่อเรา</h2>
+            <div class="contact-list">
+                <p><strong>Facebook:</strong> ยังไม่ได้ระบุ</p>
+                <p><strong>LINE:</strong> ยังไม่ได้ระบุ</p>
+                <p><strong>เบอร์โทรศัพท์:</strong> ยังไม่ได้ระบุ</p>
+                <p><strong>แผนที่ Google Map:</strong> ยังไม่ได้ระบุ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Footer ========== -->
+    <footer>
+        <p>&copy; 2024 สุไทสรรวค์ยานพาหนะ สงวนลิขสิทธิ์</p>
+    </footer>
+
+    <script>
+        // ========== ปุ่มเปิด-ปิดเมนูบนมือถือ ==========
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // ปิดเมนูเมื่อกดที่ลิงก์
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ========== ตัวกรองสินค้า ==========
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // ตั้งค่าปุ่มที่เลือก
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+
+                // แสดง-ซ่อนสินค้าตามหมวดหมู่
+                productCards.forEach(card => {
+                    if(filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeIn 0.4s ease';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
